@@ -3,42 +3,39 @@ import type { MetadataRoute } from "next";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://alba3ati.mohyeldeen.dev";
 
-const routes = [
-  "",
-  "how-to-play",
-  "privacy",
-  "community",
-  "contact",
-  "delete-data",
+// Bump a page's date when its content changes; build time would mark every page as new on each deploy.
+const routes: { path: string; updated: string; priority: number }[] = [
+  { path: "", updated: "2026-12-04", priority: 1 },
+  { path: "how-to-play", updated: "2026-12-04", priority: 0.9 },
+  { path: "community", updated: "2026-12-04", priority: 0.5 },
+  { path: "privacy", updated: "2026-12-04", priority: 0.4 },
+  { path: "contact", updated: "2026-12-04", priority: 0.4 },
+  { path: "delete-data", updated: "2026-12-04", priority: 0.3 },
 ];
 
-// Role artwork — surfaced in Google Images via the sitemap image extension.
 const roleImages = [
-  "RoleBa3ati",
-  "RoleBa3atiKabeer",
   "RoleAl3omda",
   "RoleDamazeen",
   "RoleSitAlwada3",
-  "RoleBallahAbuSeif",
-  "RoleAbuJanzeer",
   "RoleJenabu",
+  "RoleBallahAbuSeif",
   "RoleWadAlzalat",
+  "RoleBa3ati",
+  "RoleBa3atiKabeer",
+  "RoleAbuJanzeer",
 ].map((name) => `${siteUrl}/roles/${name}.png`);
 
-// Extra images to associate with specific routes.
 const routeImages: Record<string, string[]> = {
-  "": [`${siteUrl}/opengraph-image`, `${siteUrl}/icon1.png`, ...roleImages],
-  "how-to-play": [`${siteUrl}/icon1.png`, ...roleImages],
+  "": [`${siteUrl}/opengraph-image.jpg`, ...roleImages],
+  "how-to-play": [`${siteUrl}/how-to-play/opengraph-image.jpg`, ...roleImages],
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
-  return routes.map((route) => ({
-    url: `${siteUrl}/${route}`,
-    lastModified: now,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.7,
-    ...(routeImages[route] ? { images: routeImages[route] } : {}),
+  return routes.map((r) => ({
+    url: r.path ? `${siteUrl}/${r.path}` : `${siteUrl}/`,
+    lastModified: new Date(`${r.updated}T00:00:00Z`),
+    changeFrequency: r.path === "" ? "weekly" : "monthly",
+    priority: r.priority,
+    ...(routeImages[r.path] ? { images: routeImages[r.path] } : {}),
   }));
 }

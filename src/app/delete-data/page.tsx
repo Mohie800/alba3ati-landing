@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { Icon } from "@/components/icons";
+import DocShell from "@/components/docs/DocShell";
+import d from "@/components/docs/docs.module.css";
 
 type FormState = "idle" | "sending" | "success" | "error";
+
+const FAIL = "ما قدرنا نرسل الطلب. تأكد من الاتصال وحاول مرة تانية.";
 
 export default function DeleteDataPage() {
   const [username, setUsername] = useState("");
@@ -17,15 +18,13 @@ export default function DeleteDataPage() {
   const [formState, setFormState] = useState<FormState>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const canSubmit = username.trim().length > 0 && confirmed;
+  const canSubmit = username.trim().length > 0 && confirmed && formState !== "sending";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
-
     setFormState("sending");
     setErrorMsg("");
-
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3009";
       const res = await fetch(`${apiUrl}/api/contact/landing`, {
@@ -37,362 +36,130 @@ export default function DeleteDataPage() {
           message: `[طلب حذف بيانات]\n\nاسم المستخدم: ${username.trim()}\nمعلومات الجهاز: ${deviceInfo.trim() || "غير محدد"}\nالسبب: ${reason.trim() || "غير محدد"}`,
         }),
       });
-
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        throw new Error(data?.message || "فشل إرسال الطلب");
+        throw new Error(data?.message || FAIL);
       }
-
       setFormState("success");
     } catch (err) {
       setFormState("error");
-      setErrorMsg(err instanceof Error ? err.message : "حدث خطأ غير متوقع");
+      setErrorMsg(err instanceof Error && err.message !== "Failed to fetch" ? err.message : FAIL);
     }
   };
 
   return (
-    <div
-      dir="rtl"
-      className="min-h-screen"
-      style={{
-        fontFamily: "var(--font-cairo)",
-        background: "var(--indigo)",
-        color: "var(--sand-light)",
-      }}
+    <DocShell
+      title="حذف الحساب والبيانات"
+      lead="تقدر تحذف حسابك وكل بياناته في أي وقت. الحذف نهائي وما بيتلغى."
     >
-      {/* Geometric pattern background */}
-      <div
-        className="fixed inset-0 pointer-events-none opacity-[0.03]"
-        style={{
-          backgroundImage: `
-            linear-gradient(45deg, transparent 40%, var(--terracotta) 40%, var(--terracotta) 60%, transparent 60%),
-            linear-gradient(-45deg, transparent 40%, var(--terracotta) 40%, var(--terracotta) 60%, transparent 60%)
-          `,
-          backgroundSize: "80px 80px",
-        }}
-      />
-
-      {/* Header */}
-      <header
-        className="sticky top-0 z-50 backdrop-blur-md border-b"
-        style={{
-          background: "rgba(26, 26, 46, 0.85)",
-          borderColor: "rgba(199, 91, 57, 0.2)",
-        }}
-      >
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="text-lg font-bold transition-colors hover:opacity-80"
-            style={{ fontFamily: "var(--font-reem-kufi)", color: "var(--terracotta)" }}
-          >
-            ← العودة للرئيسية
-          </Link>
-          <Link href="/">
-            <Image src="/icon1.png" alt="البعاتي" width={40} height={40} />
-          </Link>
+      <section className={d.section}>
+        <h2 className={d.h2}>أسرع طريقة: من داخل التطبيق</h2>
+        <div className={d.callout}>
+          <p className={d.calloutTitle}>الإعدادات ← حذف الحساب والبيانات</p>
+          <p>بعد التأكيد بيتحذف حسابك فوراً. ما محتاج تملا أي طلب.</p>
         </div>
-      </header>
+      </section>
 
-      {/* Hero */}
-      <section className="relative py-20 px-6 text-center overflow-hidden">
-        <div className="absolute top-10 right-10 w-6 h-6 rotate-45 opacity-20" style={{ background: "var(--terracotta)" }} />
-        <div className="absolute top-16 left-16 w-4 h-4 rotate-45 opacity-15" style={{ background: "var(--sand)" }} />
+      <section className={d.section}>
+        <h2 className={d.h2}>شنو البيتحذف؟</h2>
+        <ul className={`${d.bullets} ${d.prose}`}>
+          <li><span>حسابك: الاسم، والبريد وصورة Google لو سجلت بيهم.</span></li>
+          <li><span>إحصائياتك، عملاتك، والإطارات والألوان والأدوار الفتحتها.</span></li>
+          <li><span>أصدقاءك وطلبات الصداقة.</span></li>
+          <li><span>البلاغات والرسائل الأرسلتها لينا.</span></li>
+        </ul>
+        <p className={d.prose} style={{ marginTop: 16 }}>
+          المحادثات الصوتية ورسائل الدردشة داخل المباراة ما بتتحفظ أصلاً. ممكن نحتفظ بسجلات
+          محدودة لمنع الاحتيال وإساءة الاستخدام، زي سجل الحظر المرتبط بالجهاز. التفاصيل في{" "}
+          <Link className={d.inlineLink} href="/privacy">سياسة الخصوصية</Link>.
+        </p>
+      </section>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] as const }}
-        >
-          <div className="inline-block mb-6">
-            <svg width="60" height="60" viewBox="0 0 60 60" className="mx-auto mb-4">
-              <rect x="5" y="5" width="50" height="50" fill="none" stroke="var(--terracotta)" strokeWidth="1.5" transform="rotate(45 30 30)" />
-              <rect x="12" y="12" width="36" height="36" fill="none" stroke="var(--sand)" strokeWidth="1" opacity="0.4" transform="rotate(45 30 30)" />
-              <foreignObject x="15" y="16" width="30" height="30"><Icon name="trash" size={24} color="var(--terracotta)" /></foreignObject>
-            </svg>
+      <section className={d.section}>
+        <h2 className={d.h2}>ما قادر تفتح التطبيق؟ أرسل طلب</h2>
+        <p className={d.prose} style={{ marginBottom: 20 }}>
+          بنراجع الطلب ونحذف الحساب خلال 7 أيام عمل.
+        </p>
+
+        {formState === "success" ? (
+          <div className={d.done} role="status">
+            <p className={d.doneTitle}>وصلنا طلبك</p>
+            <p>
+              حنحذف الحساب خلال 7 أيام عمل.
+              {email.trim() ? " وحنرسل ليك تأكيد على بريدك لما يكتمل الحذف." : ""}
+            </p>
           </div>
+        ) : (
+          <form className={d.form} onSubmit={handleSubmit} noValidate>
+            <label className={d.field}>
+              <span className={d.label}>اسمك في اللعبة</span>
+              <input
+                className={d.input}
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="الاسم الظاهر في حسابك"
+                required
+              />
+            </label>
 
-          <h1
-            className="text-4xl md:text-6xl font-black mb-4"
-            style={{ fontFamily: "var(--font-reem-kufi)", color: "var(--terracotta)" }}
-          >
-            طلب حذف البيانات
-          </h1>
-          <p className="max-w-2xl mx-auto text-base opacity-70 leading-relaxed">
-            يمكنك طلب حذف جميع بياناتك المرتبطة بحسابك في لعبة البعاتي.
-            سيتم معالجة طلبك خلال 7 أيام عمل.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* Zigzag divider */}
-      <div className="h-4 w-full" style={{
-        background: `repeating-linear-gradient(90deg, transparent 0px, transparent 10px, var(--terracotta) 10px, var(--terracotta) 20px)`,
-        opacity: 0.15,
-        clipPath: "polygon(0% 0%, 2% 100%, 4% 0%, 6% 100%, 8% 0%, 10% 100%, 12% 0%, 14% 100%, 16% 0%, 18% 100%, 20% 0%, 22% 100%, 24% 0%, 26% 100%, 28% 0%, 30% 100%, 32% 0%, 34% 100%, 36% 0%, 38% 100%, 40% 0%, 42% 100%, 44% 0%, 46% 100%, 48% 0%, 50% 100%, 52% 0%, 54% 100%, 56% 0%, 58% 100%, 60% 0%, 62% 100%, 64% 0%, 66% 100%, 68% 0%, 70% 100%, 72% 0%, 74% 100%, 76% 0%, 78% 100%, 80% 0%, 82% 100%, 84% 0%, 86% 100%, 88% 0%, 90% 100%, 92% 0%, 94% 100%, 96% 0%, 98% 100%, 100% 0%)",
-      }} />
-
-      {/* Info section */}
-      <section className="max-w-2xl mx-auto px-6 pt-12 pb-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="rounded-2xl p-8 relative"
-          style={{
-            background: "var(--indigo-light)",
-            border: "1px solid rgba(199, 91, 57, 0.15)",
-          }}
-        >
-          <div className="absolute top-3 right-3 w-3 h-3 rotate-45" style={{ background: "var(--terracotta)", opacity: 0.3 }} />
-          <div className="absolute bottom-3 left-3 w-3 h-3 rotate-45" style={{ background: "var(--terracotta)", opacity: 0.3 }} />
-
-          <h2
-            className="text-xl font-bold mb-4"
-            style={{ fontFamily: "var(--font-reem-kufi)", color: "var(--terracotta)" }}
-          >
-            البيانات التي سيتم حذفها:
-          </h2>
-          <ul className="space-y-3">
-            {[
-              "معلومات الحساب (اسم المستخدم)",
-              "إحصائيات اللعب (عدد المباريات، الانتصارات، الأدوار)",
-              "سجل الغرف والمباريات السابقة",
-              "معرّف الجهاز المرتبط بالحساب",
-              "أي بلاغات أو تقارير مرتبطة بالحساب",
-            ].map((item, idx) => (
-              <li key={idx} className="flex gap-3 leading-relaxed" style={{ color: "var(--sand)", opacity: 0.85 }}>
-                <span className="mt-1.5 shrink-0">
-                  <svg width="12" height="12" viewBox="0 0 12 12">
-                    <rect x="2" y="2" width="8" height="8" fill="var(--terracotta)" transform="rotate(45 6 6)" opacity="0.6" />
-                  </svg>
+            <div className={d.row}>
+              <label className={d.field}>
+                <span className={d.label}>
+                  نوع التلفون <span className={d.optional}>(بيساعدنا نلقى حسابك)</span>
                 </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-sm opacity-50">
-            ملاحظة: المحادثات الصوتية لا يتم تخزينها أصلاً، لذلك لا توجد بيانات صوتية لحذفها.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* Form */}
-      <section className="max-w-2xl mx-auto px-6 py-8 pb-16">
-        <AnimatePresence mode="wait">
-          {formState === "success" ? (
-            <motion.div
-              key="success"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              className="rounded-2xl p-12 text-center"
-              style={{
-                background: "var(--indigo-light)",
-                border: "1px solid rgba(80, 227, 194, 0.3)",
-              }}
-            >
-              <div className="flex justify-center mb-6"><Icon name="check" size={60} color="var(--role-al3omda)" /></div>
-              <h2
-                className="text-2xl font-bold mb-3"
-                style={{ fontFamily: "var(--font-reem-kufi)", color: "var(--role-al3omda)" }}
-              >
-                تم استلام طلبك بنجاح!
-              </h2>
-              <p className="opacity-70 mb-4">
-                سيتم معالجة طلب حذف بياناتك خلال 7 أيام عمل.
-              </p>
-              <p className="opacity-50 text-sm">
-                سنتواصل معك عبر البريد الإلكتروني (إن وُجد) عند اكتمال الحذف.
-              </p>
-            </motion.div>
-          ) : (
-            <motion.form
-              key="form"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              onSubmit={handleSubmit}
-              className="rounded-2xl p-8 md:p-10 space-y-6 relative"
-              style={{
-                background: "var(--indigo-light)",
-                border: "1px solid rgba(199, 91, 57, 0.15)",
-              }}
-            >
-              <div className="absolute top-3 right-3 w-3 h-3 rotate-45" style={{ background: "var(--terracotta)", opacity: 0.3 }} />
-              <div className="absolute top-3 left-3 w-3 h-3 rotate-45" style={{ background: "var(--terracotta)", opacity: 0.3 }} />
-              <div className="absolute bottom-3 right-3 w-3 h-3 rotate-45" style={{ background: "var(--terracotta)", opacity: 0.3 }} />
-              <div className="absolute bottom-3 left-3 w-3 h-3 rotate-45" style={{ background: "var(--terracotta)", opacity: 0.3 }} />
-
-              {/* Username */}
-              <div>
-                <label className="block text-sm font-bold mb-2 opacity-80">
-                  اسم المستخدم في اللعبة <span style={{ color: "var(--terracotta)" }}>*</span>
-                </label>
                 <input
-                  type="text"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="أدخل اسمك في اللعبة"
-                  className="w-full px-4 py-3 rounded-xl outline-none transition-all focus:ring-2"
-                  style={{
-                    background: "rgba(26, 26, 46, 0.6)",
-                    border: "1px solid rgba(199, 91, 57, 0.2)",
-                    color: "var(--sand-light)",
-                    // @ts-expect-error CSS custom property
-                    "--tw-ring-color": "var(--terracotta)",
-                  }}
-                />
-              </div>
-
-              {/* Device info */}
-              <div>
-                <label className="block text-sm font-bold mb-2 opacity-80">
-                  معلومات الجهاز <span className="opacity-50">(اختياري - يساعد في تحديد حسابك)</span>
-                </label>
-                <input
-                  type="text"
+                  className={d.input}
                   value={deviceInfo}
                   onChange={(e) => setDeviceInfo(e.target.value)}
-                  placeholder="مثال: Samsung Galaxy S24, iPhone 15"
-                  dir="ltr"
-                  className="w-full px-4 py-3 rounded-xl outline-none transition-all focus:ring-2 text-left"
-                  style={{
-                    background: "rgba(26, 26, 46, 0.6)",
-                    border: "1px solid rgba(199, 91, 57, 0.2)",
-                    color: "var(--sand-light)",
-                    // @ts-expect-error CSS custom property
-                    "--tw-ring-color": "var(--terracotta)",
-                  }}
+                  placeholder="مثلاً Samsung A54"
                 />
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="block text-sm font-bold mb-2 opacity-80">
-                  البريد الإلكتروني <span className="opacity-50">(اختياري - للتأكيد عند اكتمال الحذف)</span>
-                </label>
+              </label>
+              <label className={d.field}>
+                <span className={d.label}>
+                  البريد الإلكتروني <span className={d.optional}>(عشان نأكد ليك)</span>
+                </span>
                 <input
+                  className={d.input}
                   type="email"
+                  dir="ltr"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="example@email.com"
-                  dir="ltr"
-                  className="w-full px-4 py-3 rounded-xl outline-none transition-all focus:ring-2 text-left"
-                  style={{
-                    background: "rgba(26, 26, 46, 0.6)",
-                    border: "1px solid rgba(199, 91, 57, 0.2)",
-                    color: "var(--sand-light)",
-                    // @ts-expect-error CSS custom property
-                    "--tw-ring-color": "var(--terracotta)",
-                  }}
+                  placeholder="name@example.com"
+                  autoComplete="email"
                 />
-              </div>
-
-              {/* Reason */}
-              <div>
-                <label className="block text-sm font-bold mb-2 opacity-80">
-                  سبب الحذف <span className="opacity-50">(اختياري)</span>
-                </label>
-                <textarea
-                  value={reason}
-                  onChange={(e) => setReason(e.target.value)}
-                  placeholder="أخبرنا لماذا تريد حذف بياناتك (اختياري)"
-                  rows={3}
-                  className="w-full px-4 py-3 rounded-xl outline-none transition-all focus:ring-2 resize-none"
-                  style={{
-                    background: "rgba(26, 26, 46, 0.6)",
-                    border: "1px solid rgba(199, 91, 57, 0.2)",
-                    color: "var(--sand-light)",
-                    // @ts-expect-error CSS custom property
-                    "--tw-ring-color": "var(--terracotta)",
-                  }}
-                />
-              </div>
-
-              {/* Confirmation checkbox */}
-              <label className="flex items-start gap-3 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={confirmed}
-                  onChange={(e) => setConfirmed(e.target.checked)}
-                  className="mt-1 w-5 h-5 rounded accent-current shrink-0"
-                  style={{ accentColor: "var(--terracotta)" }}
-                />
-                <span className="text-sm opacity-80 leading-relaxed">
-                  أفهم أن حذف البيانات <strong style={{ color: "var(--terracotta)" }}>لا يمكن التراجع عنه</strong> وأن
-                  جميع بيانات حسابي وإحصائياتي ستُحذف نهائياً.
-                </span>
               </label>
+            </div>
 
-              {/* Error */}
-              {formState === "error" && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="rounded-xl p-4 text-sm"
-                  style={{
-                    background: "rgba(233, 79, 55, 0.15)",
-                    border: "1px solid rgba(233, 79, 55, 0.3)",
-                    color: "var(--role-damazeen)",
-                  }}
-                >
-                  {errorMsg || "حدث خطأ أثناء إرسال الطلب. حاول مرة أخرى."}
-                </motion.div>
-              )}
+            <label className={d.field}>
+              <span className={d.label}>
+                السبب <span className={d.optional}>(اختياري)</span>
+              </span>
+              <textarea
+                className={d.input}
+                style={{ minHeight: 96 }}
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                placeholder="لو عايز تقول لينا ليه، بيساعدنا نحسّن اللعبة"
+              />
+            </label>
 
-              {/* Submit */}
-              <button
-                type="submit"
-                disabled={!canSubmit || formState === "sending"}
-                className="w-full py-4 rounded-xl font-bold text-lg transition-all relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-[0.98]"
-                style={{
-                  background: canSubmit ? "#E74C3C" : "rgba(231, 76, 60, 0.3)",
-                  color: "white",
-                  fontFamily: "var(--font-reem-kufi)",
-                }}
-              >
-                {formState === "sending" ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                    </svg>
-                    جاري إرسال الطلب...
-                  </span>
-                ) : (
-                  "تأكيد طلب حذف البيانات"
-                )}
-              </button>
-            </motion.form>
-          )}
-        </AnimatePresence>
+            <label className={d.check}>
+              <input
+                type="checkbox"
+                checked={confirmed}
+                onChange={(e) => setConfirmed(e.target.checked)}
+              />
+              <span>فاهم إنو الحذف نهائي، وإنو حسابي وعملاتي وإحصائياتي ما بترجع.</span>
+            </label>
+
+            {formState === "error" && <p className={d.error} role="alert">{errorMsg}</p>}
+
+            <button type="submit" className={d.submit} disabled={!canSubmit}>
+              {formState === "sending" ? "بنرسل الطلب..." : "أرسل طلب الحذف"}
+            </button>
+          </form>
+        )}
       </section>
-
-      {/* Footer */}
-      <footer
-        className="border-t py-8 px-6 text-center"
-        style={{
-          borderColor: "rgba(199, 91, 57, 0.15)",
-          background: "rgba(26, 26, 46, 0.5)",
-        }}
-      >
-        <div className="flex justify-center gap-8 mb-4">
-          <Link href="/" className="text-sm hover:opacity-100 transition-opacity" style={{ color: "var(--sand)", opacity: 0.5 }}>
-            الرئيسية
-          </Link>
-          <Link href="/privacy" className="text-sm hover:opacity-100 transition-opacity" style={{ color: "var(--sand)", opacity: 0.5 }}>
-            سياسة الخصوصية
-          </Link>
-          <Link href="/contact" className="text-sm hover:opacity-100 transition-opacity" style={{ color: "var(--sand)", opacity: 0.5 }}>
-            تواصل معنا
-          </Link>
-        </div>
-        <p className="text-xs" style={{ color: "var(--sand)", opacity: 0.3 }}>
-          &copy; {new Date().getFullYear()} البعاتي. جميع الحقوق محفوظة.
-        </p>
-      </footer>
-    </div>
+    </DocShell>
   );
 }

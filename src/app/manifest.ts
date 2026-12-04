@@ -5,26 +5,18 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "لعبة البعاتي",
     short_name: "البعاتي",
     description:
-      "البعاتي لعبة أدوار اجتماعية سودانية. العب مع أصدقائك واكشف البعاتي قبل فوات الأوان.",
+      "البعاتي لعبة أدوار سرية سودانية. العبها أونلاين بالصوت أو أوفلاين مع الشلة على تلفون واحد.",
     start_url: "/",
     display: "standalone",
-    background_color: "#1a1a2e",
-    theme_color: "#c75b39",
+    background_color: "#12162e",
+    theme_color: "#12162e",
     lang: "ar",
     dir: "rtl",
     categories: ["games", "entertainment", "social"],
     icons: [
-      {
-        src: "/icon1.png",
-        sizes: "512x512",
-        type: "image/png",
-      },
-      {
-        src: "/icon1.png",
-        sizes: "512x512",
-        type: "image/png",
-        purpose: "maskable",
-      },
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

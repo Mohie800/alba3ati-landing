@@ -15,15 +15,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   return {
     title: "انضم للغرفة — البعاتي",
-    description: `انضم لغرفة في لعبة البعاتي! لعبة الذكاء والخداع السودانية.`,
+    description: "صاحبك عازمك على لعبة البعاتي. افتح الرابط وادخل الغرفة.",
     // Room-invite links are ephemeral and user-specific — keep them out of the index.
     robots: { index: false, follow: false },
     openGraph: {
-      title: "انضم للغرفة — البعاتي",
-      description:
-        "صديقك يدعوك للانضمام لغرفة في لعبة البعاتي! حمّل التطبيق وانضم الآن.",
+      title: "صاحبك عازمك على لعبة البعاتي",
+      description: "افتح الرابط وادخل الغرفة. ما عندك التطبيق؟ حمّلو مجاناً من Google Play.",
       locale: "ar",
       type: "website",
+      images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "صاحبك عازمك على لعبة البعاتي",
+      images: ["/opengraph-image.jpg"],
     },
   };
 }

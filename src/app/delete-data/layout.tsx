@@ -6,7 +6,7 @@ const siteUrl =
 export const metadata: Metadata = {
   title: "حذف الحساب والبيانات",
   description:
-    "تعليمات حذف حسابك وبياناتك من لعبة البعاتي — اطلب إزالة معلوماتك بشكل دائم وتعرّف على البيانات التي يتم حذفها.",
+    "احذف حسابك وبياناتك في لعبة البعاتي فوراً من إعدادات التطبيق، أو أرسل طلب حذف من هذه الصفحة. تعرّف على البيانات التي يتم حذفها.",
   alternates: { canonical: "/delete-data" },
   openGraph: {
     title: "حذف الحساب والبيانات | البعاتي",
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       "تعليمات حذف حسابك وبياناتك بشكل دائم من لعبة البعاتي.",
     url: "/delete-data",
     type: "article",
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
   },
 };
 

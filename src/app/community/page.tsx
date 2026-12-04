@@ -1,320 +1,98 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { Icon, type IconName } from "@/components/icons";
+import DocShell from "@/components/docs/DocShell";
+import d from "@/components/docs/docs.module.css";
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.07, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const },
-  }),
-};
-
-const guidelines: { icon: IconName; title: string; color: string; items: string[] }[] = [
+const sections: { title: string; items: React.ReactNode[] }[] = [
   {
-    icon: "handshake",
-    title: "1. الاحترام المتبادل",
-    color: "var(--role-al3omda)",
+    title: "1. الاحترام قبل كل شيء",
     items: [
-      "عامل جميع اللاعبين باحترام بغض النظر عن خلفيتهم أو مستواهم.",
-      "لا يُسمح بالإهانات الشخصية أو التنمر أو التحرش بأي شكل.",
-      "تقبّل الخسارة برحابة صدر واحتفل بالفوز بتواضع.",
-      "تذكّر أن خلف كل شاشة إنسان — كن لطيفاً.",
+      "عامل كل اللاعبين باحترام مهما كانت خلفياتهم أو مستوياتهم.",
+      "ممنوع السب والإهانة والتنمر والتحرش بأي شكل.",
+      "الاتهام جزء من اللعبة، لكن اتهم الدور لا الشخص.",
+      "تقبّل الخسارة بروح رياضية، واحتفل بالفوز بلا تجريح.",
     ],
   },
   {
-    icon: "microphone",
     title: "2. آداب المحادثة الصوتية",
-    color: "var(--role-ba3ati)",
     items: [
-      "تحدّث بأدب واحترام أثناء مرحلة النقاش.",
-      "لا تصرخ أو تستخدم ألفاظاً مسيئة أو خادشة للحياء.",
-      "أعطِ الجميع فرصة للتحدث ولا تقاطع الآخرين باستمرار.",
-      "لا تستخدم المحادثة الصوتية لبث موسيقى أو أصوات مزعجة.",
+      "تكلم بأدب، ولا تصرخ ولا تستخدم ألفاظاً مسيئة.",
+      "أعطِ غيرك فرصة للكلام، ولا تقاطع باستمرار.",
+      "لا تشغّل موسيقى أو أصواتاً مزعجة في المحادثة.",
+      "إذا كنت في مكان فيه ضجيج، اكتم المايك حتى يأتي دورك.",
     ],
   },
   {
-    icon: "gamepad",
     title: "3. اللعب النظيف",
-    color: "var(--role-damazeen)",
     items: [
-      "لا تستخدم برامج غش أو أدوات خارجية للحصول على ميزة غير عادلة.",
-      "لا تتواصل مع لاعبين آخرين خارج اللعبة لكشف الأدوار (لا metagaming).",
-      "لا تترك المباراة عمداً لإفساد تجربة اللعب على الآخرين.",
-      "العب دورك بجدية — لا تكشف دورك عمداً إذا كنت البعاتي لإفساد اللعبة.",
+      "لا تكشف دورك أو أدوار غيرك خارج اللعبة، مثل الواتساب أو مكالمة جانبية.",
+      "لا تتفق مع لاعبين قبل المباراة على من تصوّتون ضده.",
+      "لا تترك المباراة عمداً لتفسدها على الباقين.",
+      "العب دورك بجدية. إذا كنت البعاتي، لا تكشف نفسك عمداً لتفسد اللعبة.",
+      "لا تستخدم برامج غش أو حسابات متعددة.",
     ],
   },
   {
-    icon: "shield",
-    title: "4. المحتوى المحظور",
-    color: "var(--role-sitalwada3)",
+    title: "4. المحتوى الممنوع",
     items: [
-      "يُمنع منعاً باتاً أي محتوى عنصري أو طائفي أو تمييزي.",
-      "لا يُسمح بمشاركة محتوى جنسي أو عنيف بشكل مفرط.",
-      "يُحظر الترويج لأنشطة غير قانونية أو خطيرة.",
-      "لا تشارك معلومات شخصية للاعبين آخرين دون إذنهم.",
+      "أي محتوى عنصري أو قبلي أو طائفي أو تمييزي.",
+      "المحتوى الجنسي أو العنيف، والأسماء أو الصور غير اللائقة.",
+      "الترويج لأنشطة غير قانونية أو خطرة.",
+      "نشر معلومات شخصية عن لاعبين آخرين دون إذنهم.",
     ],
   },
   {
-    icon: "lightning",
-    title: "5. الإبلاغ عن المخالفات",
-    color: "var(--role-abujanzeer)",
+    title: "5. الإبلاغ والحظر",
     items: [
-      "إذا واجهت سلوكاً مخالفاً، استخدم زر الإبلاغ داخل اللعبة.",
-      "قدّم وصفاً واضحاً للمخالفة مع اسم اللاعب المخالف.",
-      "لا تحاول أخذ الحق بيدك — دع فريقنا يتعامل مع الأمر.",
-      "الإبلاغات الكاذبة المتكررة تُعتبر مخالفة بحد ذاتها.",
+      <>إذا أساء لك لاعب، استخدم زر <strong>الإبلاغ</strong> عليه داخل اللعبة، واكتب ما حدث بوضوح.</>,
+      <>يمكنك أيضاً <strong>حظر</strong> اللاعب، وتجد قائمة المحظورين في الإعدادات.</>,
+      "لا تأخذ حقك بيدك بالسب أو التصويت الانتقامي، ودع فريقنا يتعامل مع البلاغ.",
+      "البلاغات الكاذبة المتكررة تُعتبر مخالفة.",
     ],
   },
   {
-    icon: "scales",
     title: "6. العقوبات",
-    color: "var(--terracotta)",
     items: [
-      "المخالفة الأولى: تحذير رسمي عبر إشعار داخل التطبيق.",
-      "المخالفة الثانية: إيقاف مؤقت لمدة 24 ساعة إلى 7 أيام.",
-      "المخالفة الثالثة: إيقاف مؤقت لمدة 30 يوماً.",
-      "المخالفات الجسيمة أو المتكررة: حظر دائم من اللعبة.",
+      "يراجع فريق البعاتي كل بلاغ، والعقوبة تكون حسب خطورة المخالفة وتكرارها.",
+      "قد تبدأ بتحذير داخل التطبيق، ثم إيقاف مؤقت، وتصل إلى حظر دائم للحساب والجهاز.",
+      "المخالفات الجسيمة، مثل العنصرية أو التحرش، قد تؤدي إلى حظر دائم من أول مرة.",
+      <>لديك اعتراض على عقوبة؟ راسلنا من <Link href="/contact">صفحة التواصل</Link>.</>,
     ],
   },
   {
-    icon: "star",
-    title: "7. كن جزءاً إيجابياً من المجتمع",
-    color: "var(--role-al3omda)",
+    title: "7. كن جزءاً من القرية",
     items: [
-      "ساعد اللاعبين الجدد في فهم قواعد اللعبة وآلياتها.",
-      "شارك استراتيجياتك ونصائحك مع المجتمع.",
-      "أبلغ عن الأخطاء التقنية لمساعدتنا في تحسين اللعبة.",
-      "تذكّر: البعاتي لعبة للمتعة — استمتع واجعل الآخرين يستمتعون!",
+      "ساعد اللاعبين الجدد على فهم القواعد، ووجّههم إلى صفحة كيف تلعب.",
+      "بلّغنا عن الأخطاء التقنية لنصلحها.",
+      "البعاتي لعبة للمتعة. استمتع، واجعل غيرك يستمتع.",
     ],
   },
 ];
 
 export default function CommunityPage() {
   return (
-    <div
-      dir="rtl"
-      className="min-h-screen"
-      style={{
-        fontFamily: "var(--font-cairo)",
-        background: "var(--indigo)",
-        color: "var(--sand-light)",
-      }}
+    <DocShell
+      title="إرشادات المجتمع"
+      updated="4 ديسمبر 2026"
+      lead="القرية مكان للعب والضحك. هذه الإرشادات تحفظ اللعبة ممتعة وآمنة للجميع، وتنطبق على المحادثة الصوتية والنصية والأسماء والصور."
     >
-      {/* Geometric pattern background */}
-      <div
-        className="fixed inset-0 pointer-events-none opacity-[0.03]"
-        style={{
-          backgroundImage: `
-            linear-gradient(60deg, transparent 45%, var(--terracotta) 45%, var(--terracotta) 55%, transparent 55%),
-            linear-gradient(-60deg, transparent 45%, var(--terracotta) 45%, var(--terracotta) 55%, transparent 55%)
-          `,
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      {/* Header */}
-      <header
-        className="sticky top-0 z-50 backdrop-blur-md border-b"
-        style={{
-          background: "rgba(26, 26, 46, 0.85)",
-          borderColor: "rgba(199, 91, 57, 0.2)",
-        }}
-      >
-        <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link
-            href="/"
-            className="text-lg font-bold transition-colors hover:opacity-80"
-            style={{ fontFamily: "var(--font-reem-kufi)", color: "var(--terracotta)" }}
-          >
-            ← العودة للرئيسية
-          </Link>
-          <Link href="/">
-            <Image src="/icon1.png" alt="البعاتي" width={40} height={40} />
-          </Link>
+      <section className={d.section}>
+        <div className={d.callout}>
+          <p className={d.calloutTitle}>القاعدة الذهبية</p>
+          <p>العب مع الناس بالطريقة التي تحب أن يلعبوا بها معك.</p>
         </div>
-      </header>
-
-      {/* Hero */}
-      <section className="relative py-20 px-6 text-center overflow-hidden">
-        {/* Decorative triangles */}
-        <div className="absolute top-8 right-12 opacity-15" style={{ width: 0, height: 0, borderLeft: "12px solid transparent", borderRight: "12px solid transparent", borderBottom: "20px solid var(--terracotta)" }} />
-        <div className="absolute top-20 left-20 opacity-10" style={{ width: 0, height: 0, borderLeft: "8px solid transparent", borderRight: "8px solid transparent", borderBottom: "14px solid var(--sand)" }} />
-        <div className="absolute bottom-12 right-1/3 opacity-10 rotate-180" style={{ width: 0, height: 0, borderLeft: "10px solid transparent", borderRight: "10px solid transparent", borderBottom: "16px solid var(--terracotta)" }} />
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] as const }}
-        >
-          {/* Geometric hexagon frame */}
-          <div className="inline-block mb-6">
-            <svg width="70" height="70" viewBox="0 0 70 70" className="mx-auto mb-4">
-              <polygon
-                points="35,5 61,18 61,52 35,65 9,52 9,18"
-                fill="none"
-                stroke="var(--terracotta)"
-                strokeWidth="1.5"
-              />
-              <polygon
-                points="35,12 54,22 54,48 35,58 16,48 16,22"
-                fill="none"
-                stroke="var(--sand)"
-                strokeWidth="1"
-                opacity="0.3"
-              />
-              <polygon
-                points="35,22 44,27 44,43 35,48 26,43 26,27"
-                fill="var(--terracotta)"
-                opacity="0.4"
-              />
-            </svg>
-          </div>
-
-          <h1
-            className="text-4xl md:text-6xl font-black mb-4"
-            style={{ fontFamily: "var(--font-reem-kufi)", color: "var(--terracotta)" }}
-          >
-            إرشادات المجتمع
-          </h1>
-          <p className="text-lg opacity-60 mb-2">آخر تحديث: فبراير 2026</p>
-          <p className="max-w-2xl mx-auto text-base opacity-70 leading-relaxed">
-            مجتمع البعاتي مبني على المتعة والاحترام. هذه الإرشادات تساعدنا جميعاً على الاستمتاع باللعبة في بيئة آمنة ومرحبة.
-          </p>
-        </motion.div>
       </section>
-
-      {/* Zigzag divider */}
-      <div className="h-4 w-full" style={{
-        background: `repeating-linear-gradient(
-          90deg,
-          transparent 0px, transparent 10px,
-          var(--terracotta) 10px, var(--terracotta) 20px
-        )`,
-        opacity: 0.15,
-        clipPath: "polygon(0% 100%, 2% 0%, 4% 100%, 6% 0%, 8% 100%, 10% 0%, 12% 100%, 14% 0%, 16% 100%, 18% 0%, 20% 100%, 22% 0%, 24% 100%, 26% 0%, 28% 100%, 30% 0%, 32% 100%, 34% 0%, 36% 100%, 38% 0%, 40% 100%, 42% 0%, 44% 100%, 46% 0%, 48% 100%, 50% 0%, 52% 100%, 54% 0%, 56% 100%, 58% 0%, 60% 100%, 62% 0%, 64% 100%, 66% 0%, 68% 100%, 70% 0%, 72% 100%, 74% 0%, 76% 100%, 78% 0%, 80% 100%, 82% 0%, 84% 100%, 86% 0%, 88% 100%, 90% 0%, 92% 100%, 94% 0%, 96% 100%, 98% 0%, 100% 100%)",
-      }} />
-
-      {/* Content */}
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <div className="space-y-10">
-          {guidelines.map((section, sectionIdx) => (
-            <motion.div
-              key={sectionIdx}
-              custom={sectionIdx}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
-              variants={fadeIn}
-              className="relative rounded-2xl p-8 overflow-hidden"
-              style={{
-                background: "var(--indigo-light)",
-                border: "1px solid rgba(199, 91, 57, 0.15)",
-              }}
-            >
-              {/* Accent bar on the right (RTL) */}
-              <div
-                className="absolute top-0 right-0 w-1.5 h-full rounded-r-2xl"
-                style={{ background: section.color, opacity: 0.6 }}
-              />
-
-              {/* Corner hexagons */}
-              <div className="absolute top-3 left-3 opacity-10">
-                <svg width="20" height="20" viewBox="0 0 20 20">
-                  <polygon points="10,1 18,5 18,15 10,19 2,15 2,5" fill="none" stroke={section.color} strokeWidth="1" />
-                </svg>
-              </div>
-
-              <div className="flex items-center gap-4 mb-6">
-                <Icon name={section.icon} size={30} color={section.color} />
-                <h2
-                  className="text-2xl font-bold"
-                  style={{ fontFamily: "var(--font-reem-kufi)", color: section.color }}
-                >
-                  {section.title}
-                </h2>
-              </div>
-
-              <ul className="space-y-4 pr-2">
-                {section.items.map((item, itemIdx) => (
-                  <li
-                    key={itemIdx}
-                    className="flex gap-3 leading-relaxed"
-                    style={{ color: "var(--sand)", opacity: 0.85 }}
-                  >
-                    <span className="mt-2 shrink-0">
-                      <svg width="10" height="10" viewBox="0 0 10 10">
-                        <polygon points="5,0 10,5 5,10 0,5" fill={section.color} opacity="0.5" />
-                      </svg>
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Summary box */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-16 rounded-2xl p-10 text-center relative overflow-hidden"
-          style={{
-            background: "linear-gradient(135deg, var(--terracotta-dark), var(--terracotta))",
-          }}
-        >
-          {/* Pattern overlay */}
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage: `
-                linear-gradient(45deg, transparent 40%, white 40%, white 60%, transparent 60%),
-                linear-gradient(-45deg, transparent 40%, white 40%, white 60%, transparent 60%)
-              `,
-              backgroundSize: "30px 30px",
-            }}
-          />
-          <div className="relative z-10">
-            <p
-              className="text-3xl font-black mb-3"
-              style={{ fontFamily: "var(--font-reem-kufi)", color: "white" }}
-            >
-              القاعدة الذهبية
-            </p>
-            <p className="text-lg" style={{ color: "rgba(255,255,255,0.9)" }}>
-              العب كما تحب أن يُلعَب معك. اللعبة أجمل عندما يستمتع الجميع.
-            </p>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Footer */}
-      <footer
-        className="border-t py-8 px-6 text-center"
-        style={{
-          borderColor: "rgba(199, 91, 57, 0.15)",
-          background: "rgba(26, 26, 46, 0.5)",
-        }}
-      >
-        <div className="flex justify-center gap-8 mb-4">
-          <Link href="/" className="text-sm hover:opacity-100 transition-opacity" style={{ color: "var(--sand)", opacity: 0.5 }}>
-            الرئيسية
-          </Link>
-          <Link href="/privacy" className="text-sm hover:opacity-100 transition-opacity" style={{ color: "var(--sand)", opacity: 0.5 }}>
-            سياسة الخصوصية
-          </Link>
-        </div>
-        <p className="text-xs" style={{ color: "var(--sand)", opacity: 0.3 }}>
-          &copy; {new Date().getFullYear()} البعاتي. جميع الحقوق محفوظة.
-        </p>
-      </footer>
-    </div>
+      {sections.map((sec) => (
+        <section key={sec.title} className={d.section}>
+          <h2 className={d.h2}>{sec.title}</h2>
+          <ul className={`${d.bullets} ${d.prose}`}>
+            {sec.items.map((item, i) => (
+              <li key={i}>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </DocShell>
   );
 }

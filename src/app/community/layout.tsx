@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       "قواعد السلوك والاحترام داخل لعبة البعاتي لتجربة لعب ممتعة وآمنة للجميع.",
     url: "/community",
     type: "article",
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
   },
 };
 

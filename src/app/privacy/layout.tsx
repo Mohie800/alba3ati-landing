@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       "سياسة الخصوصية للعبة البعاتي — البيانات التي نجمعها وكيفية استخدامها وحماية خصوصيتك.",
     url: "/privacy",
     type: "article",
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
   },
 };
 

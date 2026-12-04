@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Cairo, Reem_Kufi } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Aref_Ruqaa, Cairo, Reem_Kufi, Rubik } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
@@ -22,6 +22,23 @@ const reemKufi = Reem_Kufi({
   weight: ["400", "500", "600", "700"],
 });
 
+const arefRuqaa = Aref_Ruqaa({
+  variable: "--font-ruqaa",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+});
+
+const rubik = Rubik({
+  variable: "--font-rubik",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "700"],
+});
+
+export const viewport: Viewport = {
+  themeColor: "#12162e",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
   metadataBase,
   title: {
@@ -30,7 +47,7 @@ export const metadata: Metadata = {
   },
   applicationName: "البعاتي",
   description:
-    "البعاتي لعبة جماعية مستوحاة من التراث السوداني. العب مع أصدقائك، اكتشف الأدوار السرية، واكشف البعاتي قبل فوات الأوان! متوفرة على iOS و Android.",
+    "البعاتي لعبة أدوار سرية سودانية. العبها أونلاين بالصوت مع 5 إلى 20 لاعب، أو مع الشلة على تلفون واحد بدون إنترنت. مجانية على Android.",
   keywords: [
     // Brand
     "لعبة البعاتي",
@@ -107,26 +124,21 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "البعاتي - لعبة جماعية مستوحاة من التراث السوداني",
+    title: "لعبة البعاتي | في القرية بعاتي، منو هو؟",
     description:
-      "البعاتي لعبة جماعية مستوحاة من التراث السوداني. العب مع أصدقائك، اكتشف الأدوار السرية، واكشف البعاتي قبل فوات الأوان!",
+      "لعبة أدوار سرية سودانية. العبها أونلاين بالصوت مع 5 إلى 20 لاعب، أو أوفلاين مع الشلة على تلفون واحد. مجانية على Android.",
     url: "/",
     siteName: "البعاتي",
     locale: "ar_SD",
     type: "website",
-    // Image comes from the file-based `opengraph-image.tsx` (1200×630).
+    // Image comes from the file-based `opengraph-image.jpg` (1200×630).
   },
   twitter: {
     card: "summary_large_image",
     title: "لعبة البعاتي | لعبة أدوار اجتماعية سودانية",
     description:
-      "العب مع أصدقائك، اكتشف الأدوار السرية، واكشف البعاتي قبل فوات الأوان.",
-    // Image comes from the file-based `twitter-image.tsx` (1200×630).
-  },
-  icons: {
-    icon: "/icon1.png",
-    apple: "/icon1.png",
-    shortcut: "/icon1.png",
+      "لعبة أدوار سرية سودانية تلعبها بالصوت مع أصحابك، أو أوفلاين مع الشلة على تلفون واحد.",
+    // Image comes from the file-based `twitter-image.jpg` (1200×630).
   },
   manifest: "/manifest.webmanifest",
   category: "games",
@@ -147,7 +159,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={`${cairo.variable} ${reemKufi.variable} antialiased`}>
+      <body className={`${cairo.variable} ${reemKufi.variable} ${arefRuqaa.variable} ${rubik.variable} antialiased`}>
         {children}
       </body>
       <GoogleAnalytics gaId={gaId} />

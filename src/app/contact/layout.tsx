@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       "تواصل مع فريق البعاتي للدعم والاقتراحات والاستفسارات.",
     url: "/contact",
     type: "website",
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
   },
 };
 
