@@ -48,7 +48,7 @@ export function StoreRow() {
   );
 }
 
-export function SiteHeader({ current }: { current?: "how-to-play" }) {
+export function SiteHeader({ current }: { current?: "how-to-play" | "gameplay" }) {
   return (
     <header className={s.header}>
       <div className={`${s.wrap} ${s.headerInner}`}>
@@ -57,6 +57,13 @@ export function SiteHeader({ current }: { current?: "how-to-play" }) {
           البعاتي
         </Link>
         <nav className={s.nav} aria-label="الرئيسية">
+          <Link
+            className={s.navLink}
+            href="/gameplay"
+            aria-current={current === "gameplay" ? "page" : undefined}
+          >
+            اللعبة بالصور
+          </Link>
           <Link
             className={s.navLink}
             href="/how-to-play"
@@ -89,6 +96,7 @@ export function SiteFooter() {
           </Link>
           <nav className={s.footerLinks} aria-label="روابط">
             <Link href="/how-to-play">كيف تلعب</Link>
+            <Link href="/gameplay">اللعبة بالصور</Link>
             <Link href="/community">إرشادات المجتمع</Link>
             <Link href="/privacy">سياسة الخصوصية</Link>
             <Link href="/delete-data">حذف البيانات</Link>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { SiteFooter, SiteHeader, StoreRow } from "@/components/home/Site";
 import { cast, teams, type TeamId } from "@/components/home/cast";
 import { faq, generalTips, nightTable, roomSettings, steps } from "@/components/guide/content";
@@ -35,7 +36,11 @@ export default function HowToPlayPage() {
           <h1 className={g.title}>كيف تلعب البعاتي</h1>
           <p className={g.lead}>
             كل القواعد في مكان واحد: الفرق، مراحل الجولة، قدرات الأدوار التسعة،
-            ومنو بيوقف منو بالليل.
+            ومنو بيوقف منو بالليل. عايز تشوفها في التطبيق؟{" "}
+            <Link href="/gameplay" style={{ color: "var(--lantern)" }}>
+              اللعبة بالصور
+            </Link>
+            .
           </p>
           <ul className={g.facts}>
             <li>

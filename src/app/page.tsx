@@ -192,7 +192,8 @@ export default function HomePage() {
             ))}
           </ol>
           <p className={s.roundFoot}>
-            عايز التفاصيل كلها؟ <Link className={s.offlineHint} href="/how-to-play">اقرا شرح اللعبة</Link>.
+            عايز التفاصيل كلها؟ <Link className={s.offlineHint} href="/how-to-play">اقرا شرح اللعبة</Link>،
+            أو <Link className={s.offlineHint} href="/gameplay">شوف اللعبة بالصور</Link>.
           </p>
         </div>
       </section>

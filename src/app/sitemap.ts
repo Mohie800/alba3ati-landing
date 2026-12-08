@@ -7,6 +7,7 @@ const siteUrl =
 const routes: { path: string; updated: string; priority: number }[] = [
   { path: "", updated: "2026-12-04", priority: 1 },
   { path: "how-to-play", updated: "2026-12-04", priority: 0.9 },
+  { path: "gameplay", updated: "2026-12-08", priority: 0.9 },
   { path: "community", updated: "2026-12-04", priority: 0.5 },
   { path: "privacy", updated: "2026-12-04", priority: 0.4 },
   { path: "contact", updated: "2026-12-04", priority: 0.4 },
@@ -28,6 +29,11 @@ const roleImages = [
 const routeImages: Record<string, string[]> = {
   "": [`${siteUrl}/opengraph-image.jpg`, ...roleImages],
   "how-to-play": [`${siteUrl}/how-to-play/opengraph-image.jpg`, ...roleImages],
+  gameplay: [
+    "classic-lobby", "classic-night", "classic-discussion", "classic-vote",
+    "hella-walk", "hella-chore", "hella-kill", "hella-body",
+    "offline-pass", "offline-reveal",
+  ].map((name) => `${siteUrl}/gameplay/${name}.webp`),
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
