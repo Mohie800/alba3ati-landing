@@ -63,7 +63,7 @@ export default function DeleteDataPage() {
       <section className={d.section}>
         <h2 className={d.h2}>شنو البيتحذف؟</h2>
         <ul className={`${d.bullets} ${d.prose}`}>
-          <li><span>حسابك: الاسم، والبريد وصورة Google لو سجلت بيهم.</span></li>
+          <li><span>حسابك: الاسم، والبريد وصورة Google لو سجلت بيهم، وربط حساب Apple.</span></li>
           <li><span>إحصائياتك، عملاتك، والإطارات والألوان والأدوار الفتحتها.</span></li>
           <li><span>أصدقاءك وطلبات الصداقة.</span></li>
           <li><span>البلاغات والرسائل الأرسلتها لينا.</span></li>
