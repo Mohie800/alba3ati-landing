@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "لعبة البعاتي",
     short_name: "البعاتي",
     description:
-      "البعاتي لعبة أدوار سرية سودانية. العبها أونلاين بالصوت أو أوفلاين مع الشلة على تلفون واحد.",
+      "البعاتي لعبة أدوار سرية سودانية. لِف في الحلة بالليل، خلّص شغلك، واكشف البعاتي بالصوت مع أصحابك.",
     start_url: "/",
     display: "standalone",
     background_color: "#12162e",

@@ -30,57 +30,6 @@
   color: var(--milk-2);
 }
 
-.modeLinks {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  max-width: 440px;
-}
-
-.modeLink {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(28, 34, 70, 0.7);
-  color: var(--milk);
-  text-decoration: none;
-}
-
-.modeLink:hover {
-  border-color: rgba(240, 179, 71, 0.55);
-}
-
-.modeLinkName {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-}
-
-.modeLinkTag {
-  font-size: 0.9rem;
-  color: var(--milk-3);
-}
-
-.newPill {
-  display: inline-block;
-  padding: 0 10px 2px;
-  border-radius: 999px;
-  background: var(--henna);
-  color: #fff;
-  font-family: var(--body);
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.7;
-  vertical-align: middle;
-}
-
 .heroPhones {
   position: relative;
   height: 520px;

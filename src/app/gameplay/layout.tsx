@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://alba3ati.mohyeldeen.dev";
 
-const title = "اللعبة بالصور — شوف البعاتي من جوه";
+const title = "الحلة بالصور — شوف البعاتي من جوه";
 const description =
-  "جولة كاملة في لعبة البعاتي بصور من التطبيق: الكلاسيك أونلاين بالصوت، طور الحلة الجديد، واللعب أوفلاين مع الشلة على تلفون واحد.";
+  "ليلة كاملة في الحلة بصور من لعبة البعاتي: اللف والشغل بالليل، البلاغ، النقاش بالصوت، والتصويت.";
 
 export const metadata: Metadata = {
   title,
@@ -20,7 +20,7 @@ const breadcrumbJsonLd = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${siteUrl}/` },
-    { "@type": "ListItem", position: 2, name: "اللعبة بالصور", item: `${siteUrl}/gameplay` },
+    { "@type": "ListItem", position: 2, name: "الحلة بالصور", item: `${siteUrl}/gameplay` },
   ],
 };
 

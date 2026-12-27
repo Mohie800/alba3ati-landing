@@ -281,9 +281,11 @@ textarea.input {
 
 .join {
   min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 96px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 24px 24px 40px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -291,20 +293,26 @@ textarea.input {
 
 .joinArt {
   position: absolute;
-  inset: 0;
+  inset: 0 0 30%;
   z-index: -2;
 }
 
 .joinArt img {
   object-fit: cover;
-  object-position: 50% 100%;
+  object-position: 45% 50%;
 }
 
 .joinShade {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to bottom, rgba(18, 22, 46, 0.85), rgba(18, 22, 46, 0.55) 60%, rgba(18, 22, 46, 0.8));
+  background: linear-gradient(to bottom, rgba(18, 22, 46, 0.5) 0%, transparent 20%, transparent 32%, var(--night) 64%);
+}
+
+.joinBrand {
+  position: absolute;
+  top: 20px;
+  inset-inline-start: 24px;
 }
 
 .joinCard {
@@ -316,47 +324,51 @@ textarea.input {
 .joinTitle {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(2.4rem, 9vw, 3.2rem);
+  font-size: clamp(2.75rem, 12vw, 4rem);
   line-height: 1.25;
-  margin: 0 0 8px;
-}
-
-.joinText {
-  margin: 0 0 24px;
-  color: var(--milk-2);
+  margin: 0 0 16px;
 }
 
 .code {
-  display: inline-block;
-  margin: 0 0 28px;
-  padding: 10px 22px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  margin-bottom: 12px;
+  border: 0;
   border-radius: 14px;
-  border: 1px dashed rgba(240, 179, 71, 0.6);
-  font-family: var(--body);
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: 0.18em;
-  color: var(--lantern);
-  direction: ltr;
+  background: rgba(38, 45, 88, 0.9);
+  color: var(--milk);
+  font: inherit;
+  cursor: pointer;
 }
 
-.joinActions {
-  display: grid;
-  gap: 12px;
-  justify-items: center;
+.codeText {
+  direction: ltr;
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  color: var(--lantern);
+}
+
+.codeCopy {
+  min-width: 6em;
+  text-align: end;
+  font-size: 0.95rem;
 }
 
 .openBtn {
   width: 100%;
-  max-width: 300px;
-  padding: 14px 24px;
+  padding: 15px 24px;
   border: 0;
   border-radius: 14px;
   background: var(--lantern);
   color: var(--night);
   font: inherit;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   cursor: pointer;
 }
 
@@ -364,25 +376,25 @@ textarea.input {
   background: var(--lantern-hi);
 }
 
-.storeLink {
+.joinStatus {
+  min-height: 1.75em;
+  margin: 8px 0 12px;
+  color: var(--milk-2);
+}
+
+.joinNew {
+  font-size: 0.98rem;
+  color: var(--milk-2);
+}
+
+.joinNew p {
+  margin: 0;
+}
+
+.joinNew a {
   color: var(--milk);
-  font-size: 0.95rem;
-}
-
-.spinner {
-  width: 40px;
-  height: 40px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  border: 3px solid rgba(242, 232, 213, 0.15);
-  border-top-color: var(--lantern);
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  font-weight: 500;
+  text-underline-offset: 5px;
 }
 
 @media (max-width: 560px) {
@@ -399,8 +411,3 @@ textarea.input {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation-duration: 2.4s;
-  }
-}

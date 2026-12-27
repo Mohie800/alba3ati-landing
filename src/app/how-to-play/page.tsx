@@ -1,26 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader, StoreRow } from "@/components/home/Site";
-import { cast, teams, type TeamId } from "@/components/home/cast";
-import { faq, generalTips, nightTable, roomSettings, steps } from "@/components/guide/content";
+import { faq, generalTips, longChores, roles, steps } from "@/components/guide/hella";
+import VillageMap from "@/components/hella/VillageMap";
 import home from "@/components/home/home.module.css";
 import g from "@/components/guide/guide.module.css";
 
-const TEAM_ORDER: TeamId[] = ["ahali", "ba3ati", "janzeer"];
-
 const toc = [
   { id: "idea", label: "الفكرة" },
-  { id: "teams", label: "الفرق التلاتة" },
-  { id: "round", label: "الجولة خطوة بخطوة" },
+  { id: "round", label: "الليلة خطوة بخطوة" },
   { id: "roles", label: "الأدوار" },
-  { id: "night", label: "منو بيوقف منو" },
-  { id: "room", label: "إعدادات الغرفة" },
-  { id: "offline", label: "اللعب أوفلاين" },
+  { id: "long", label: "الشغل الطويل" },
   { id: "tips", label: "نصايح" },
   { id: "faq", label: "أسئلة متكررة" },
 ];
-
-const teamStyle = (t: TeamId) => ({ ["--team" as string]: teams[t].color });
 
 export default function HowToPlayPage() {
   return (
@@ -29,31 +22,30 @@ export default function HowToPlayPage() {
 
       <section className={g.hero}>
         <div className={g.heroArt}>
-          <Image src="/art/win-villagers.webp" alt="" fill priority sizes="100vw" />
+          <Image src="/art/village-night.webp" alt="" fill priority sizes="100vw" />
         </div>
         <div className={g.heroShade} />
         <div className={home.wrap}>
-          <h1 className={g.title}>كيف تلعب البعاتي</h1>
+          <h1 className={g.title}>كيف تلعب الحلة</h1>
           <p className={g.lead}>
-            كل القواعد في مكان واحد: الفرق، مراحل الجولة، قدرات الأدوار التسعة،
-            ومنو بيوقف منو بالليل. عايز تشوفها في التطبيق؟{" "}
-            <Link href="/gameplay" style={{ color: "var(--lantern)" }}>
-              اللعبة بالصور
+            لِف، خلّص شغلك، واكشف البعاتي. دي كل القواعد. عايز تجرّب قبل ما تنزّل اللعبة؟{" "}
+            <Link href="/" className={g.link}>
+              لِف في الحلة من هنا
             </Link>
             .
           </p>
           <ul className={g.facts}>
             <li>
-              <span className={g.factValue}>5 لـ 20</span>
+              <span className={g.factValue}>5 لـ 12</span>
               <span className={g.factLabel}>لاعب في الغرفة</span>
             </li>
             <li>
-              <span className={g.factValue}>9 أدوار</span>
-              <span className={g.factLabel}>في 3 فرق</span>
+              <span className={g.factValue}>6 دقائق</span>
+              <span className={g.factLabel}>أطول لفة بالليل</span>
             </li>
             <li>
-              <span className={g.factValue}>4 مراحل</span>
-              <span className={g.factLabel}>في كل جولة</span>
+              <span className={g.factValue}>7 محلات</span>
+              <span className={g.factLabel}>فيها شغل</span>
             </li>
           </ul>
         </div>
@@ -76,51 +68,23 @@ export default function HowToPlayPage() {
             <h2 className={g.h2}>الفكرة باختصار</h2>
             <div className={g.prose}>
               <p>
-                في القرية في بعاتي متخفّي وسط الناس. كل لاعب بياخد دور سري: أغلبكم
-                من <strong>الأهالي</strong>، وكم واحد <strong>بعاتية</strong> بيعرفوا
-                بعض، وممكن يكون في <strong>ابو جنزير</strong> بيلعب براهو ضد الكل.
+                الليل نزل على الحلة، وكل زول عندو شغل لازم يخلّصو. لكن واحد فيكم أو أكتر{" "}
+                <strong>بعاتي</strong>: ماشي زيكم، وعامل نفسو شغّال، وبيجغم أي زول يلقاهو براهو.
               </p>
               <p>
-                بالليل كل زول بيعمل حركتو سراً، وبالنهار القرية بتتناقش بالصوت وكل
-                زول بيقول دورو. الأهالي بيقولوا الحقيقة، والبعاتي بيكذب ويدّعي دور من
-                الأهالي. القرية لازم تكشف الكذاب من الكلام والتصويت والمعلومات البتجيبها
-                الأدوار، وبعدها تصوّت عشان تطلّعو.
+                <strong>أهل الحلة</strong> بيفوزوا لو خلّصوا الشغل كلو، أو طلّعوا كل البعاعيت بالتصويت.{" "}
+                <strong>البعاعيت</strong> بيفوزوا لو بقوا قدر أهل الحلة الباقين.
               </p>
-            </div>
-          </section>
-
-          <section id="teams" className={g.section}>
-            <h2 className={g.h2}>الفرق التلاتة</h2>
-            <div className={g.teams}>
-              {TEAM_ORDER.map((t) => (
-                <div key={t} className={g.team} style={teamStyle(t)}>
-                  <div className={g.teamName}>
-                    <span className={g.dot} />
-                    {teams[t].name}
-                  </div>
-                  <div>
-                    <p className={g.teamWin}>
-                      {t === "janzeer" ? teams[t].win : `${teams[t].name} ${teams[t].win}`}
-                    </p>
-                    <p className={g.teamMembers}>
-                      {cast
-                        .filter((r) => r.team === t)
-                        .map((r) => r.name)
-                        .join("، ")}
-                    </p>
-                  </div>
-                </div>
-              ))}
             </div>
           </section>
 
           <section id="round" className={g.section}>
-            <h2 className={g.h2}>الجولة خطوة بخطوة</h2>
+            <h2 className={g.h2}>الليلة خطوة بخطوة</h2>
             <ol className={g.steps}>
               {steps.map((st) => (
                 <li key={st.id} className={g.step}>
                   <div className={g.stepArt}>
-                    <Image src={st.art} alt="" fill sizes="112px" />
+                    <Image src={st.art} alt="" fill sizes="112px" style={{ objectPosition: "50% 35%" }} />
                   </div>
                   <div>
                     <div className={g.stepHead}>
@@ -133,133 +97,73 @@ export default function HowToPlayPage() {
               ))}
             </ol>
             <p className={g.loopNote}>
-              بعد التصويت الليل بيرجع، والجولة بتتكرر لحدي ما فريق يكسب.
+              وبتتكرر لحدي ما فريق يفوز.{" "}
+              <Link href="/gameplay" className={g.link}>
+                شوفها بالصور
+              </Link>
+              .
             </p>
           </section>
 
           <section id="roles" className={g.section}>
-            <h2 className={g.h2}>الأدوار التسعة</h2>
-            <div className={g.prose}>
-              <p>
-                كل دور ليهو حركة بالليل. القواعد تحت هي نفس القواعد البتشتغل بيها
-                اللعبة، أونلاين وأوفلاين.
-              </p>
-            </div>
-            {TEAM_ORDER.map((t) => (
-              <div key={t} className={g.roleGroup} style={teamStyle(t)}>
-                <p className={g.groupHead}>
-                  <span className={g.dot} />
-                  <strong>{t === "janzeer" ? "براهو" : `فريق ${teams[t].name}`}</strong>
-                </p>
-                {cast
-                  .filter((r) => r.team === t)
-                  .map((r) => (
-                    <article key={r.id} id={`role-${r.id}`} className={g.role}>
-                      <div className={g.roleArt}>
-                        <Image src={r.thumb} alt={`شخصية ${r.name}`} fill sizes="120px" />
-                      </div>
-                      <div>
-                        <h3 className={g.roleName}>{r.name}</h3>
-                        <p className={g.roleDesc}>{r.description}</p>
-                        <div className={g.roleCols}>
-                          <div>
-                            <p className={g.listLabel}>القواعد</p>
-                            <ul className={g.bullets}>
-                              {r.rules.map((x) => (
-                                <li key={x}>{x}</li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div>
-                            <p className={g.listLabel}>نصايح</p>
-                            <ul className={`${g.bullets} ${g.tipsList}`}>
-                              {r.tips.map((x) => (
-                                <li key={x}>{x}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-              </div>
+            <h2 className={g.h2}>الأدوار</h2>
+            {roles.map((r) => (
+              <article key={r.name} className={g.role} style={{ ["--team" as string]: r.evil ? "#86A6F5" : "#8FD3B6" }}>
+                <div className={g.roleArt}>
+                  <Image src={r.art} alt={`شخصية ${r.name}`} fill sizes="120px" />
+                </div>
+                <div>
+                  <div className={g.stepHead}>
+                    <h3 className={g.roleName}>{r.name}</h3>
+                    <span className={g.stepTime}>{r.when}</span>
+                  </div>
+                  <p className={g.roleDesc}>{r.description}</p>
+                  <div className={g.roleCols}>
+                    <div>
+                      <p className={g.listLabel}>القواعد</p>
+                      <ul className={g.bullets}>
+                        {r.rules.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className={g.listLabel}>نصايح</p>
+                      <ul className={`${g.bullets} ${g.tipsList}`}>
+                        {r.tips.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </article>
             ))}
           </section>
 
-          <section id="night" className={g.section}>
-            <h2 className={g.h2}>منو بيوقف منو بالليل</h2>
+          <section id="long" className={g.section}>
+            <h2 className={g.h2}>الشغل الطويل</h2>
             <div className={g.prose}>
               <p>
-                في نوعين حماية: <strong>العمدة</strong> بيحمي زول واحد كل ليلة،
-                و<strong>شيخ الدمازين</strong> بيحمي القرية كلها ليلة واحدة في
-                اللعبة. الاتنين بيوقفوا البعاتي بس، وباقي الضربات بتمشي.
+                غير الشغلات القصيرة، كل زول عندو شغلة طويلة بتلفّفو الحلة. امشي مع السهم البنفسجي. دي
+                أمثلة منها:
               </p>
             </div>
-            <div className={g.tableWrap}>
-              <table className={g.table}>
-                <thead>
-                  <tr>
-                    <th scope="col">الحركة</th>
-                    <th scope="col">حماية العمدة</th>
-                    <th scope="col">حماية الدمازين</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {nightTable.map((row) => (
-                    <tr key={row.action}>
-                      <th scope="row" style={{ fontWeight: 400 }}>{row.action}</th>
-                      <td className={row.omda ? g.yes : g.no}>{row.omda ? "بتوقفها" : "ما بتوقفها"}</td>
-                      <td className={row.damazeen ? g.yes : g.no}>
-                        {row.damazeen ? "بتوقفها" : "ما بتوقفها"}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section id="room" className={g.section}>
-            <h2 className={g.h2}>إعدادات الغرفة</h2>
-            <dl className={g.defs}>
-              {roomSettings.map((x) => (
-                <div key={x.title}>
-                  <dt>{x.title}</dt>
-                  <dd>{x.body}</dd>
-                </div>
+            <ul className={g.chores}>
+              {longChores.map((c) => (
+                <li key={c.icon}>
+                  <Image src={`/hella/icon-long-${c.icon}.webp`} alt="" width={72} height={72} />
+                  <div>
+                    <h3>{c.title}</h3>
+                    <p>{c.body}</p>
+                  </div>
+                </li>
               ))}
-            </dl>
-          </section>
-
-          <section id="offline" className={g.section}>
-            <div className={g.offline}>
-              <div>
-                <h2 className={g.h2}>اللعب أوفلاين مع الشلة</h2>
-                <div className={g.prose}>
-                  <p>
-                    لو قاعدين مع بعض، ما محتاجين إنترنت. من الشاشة الرئيسية اختار{" "}
-                    <strong>العب مع الشلة</strong>، واكتب أسماء اللاعبين واختار
-                    الأدوار.
-                  </p>
-                  <p>
-                    بالليل التلفون بيلف عليكم: كل واحد بيشيلو براهو، بيشوف دورو
-                    وبيعمل حركتو وبيسلّمو للجاي. الصباح التطبيق بيعلن النتيجة،
-                    والنقاش بيكون قدام بعض بمؤقت، والتصويت سري على نفس التلفون.
-                  </p>
-                  <p>
-                    البعاتي والعمدة وشيخ الدمازين والكاشف مجانيين. الأدوار التانية
-                    بتفتحها بعملات بتكسبها من اللعب.
-                  </p>
-                </div>
-              </div>
-              <div className={g.offlineArt}>
-                <Image src="/art/mascot-offline.webp" alt="" fill sizes="180px" />
-              </div>
-            </div>
+            </ul>
           </section>
 
           <section id="tips" className={g.section}>
-            <h2 className={g.h2}>نصايح عامة</h2>
+            <h2 className={g.h2}>نصايح</h2>
             <dl className={g.defs}>
               {generalTips.map((x) => (
                 <div key={x.title}>
@@ -280,12 +184,16 @@ export default function HowToPlayPage() {
                 </div>
               ))}
             </dl>
-
-            <div className={g.cta}>
-              <p className={g.ctaTitle}>جاهز تلعب؟</p>
-              <StoreRow />
-            </div>
           </section>
+        </div>
+      </div>
+
+      <VillageMap />
+
+      <div className={home.wrap}>
+        <div className={`${g.cta} ${g.ctaEnd}`}>
+          <p className={g.ctaTitle}>جاهز تلِف؟</p>
+          <StoreRow />
         </div>
       </div>
 

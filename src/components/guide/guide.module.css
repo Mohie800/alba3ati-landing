@@ -454,6 +454,40 @@
   height: 180px;
 }
 
+.link {
+  color: var(--lantern);
+  text-underline-offset: 5px;
+}
+
+.chores {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+}
+
+.chores li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.chores h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.chores p {
+  margin: 0;
+  color: var(--milk-2);
+}
+
+.ctaEnd {
+  margin-block: 72px;
+}
+
 /* ---------- FAQ ---------- */
 
 .faq {
@@ -534,6 +568,7 @@
   }
 
   .roleCols,
+  .chores,
   .defs {
     grid-template-columns: 1fr;
   }

@@ -62,7 +62,7 @@ export function SiteHeader({ current }: { current?: "how-to-play" | "gameplay" }
             href="/gameplay"
             aria-current={current === "gameplay" ? "page" : undefined}
           >
-            اللعبة بالصور
+            الحلة بالصور
           </Link>
           <Link
             className={s.navLink}
@@ -96,7 +96,8 @@ export function SiteFooter() {
           </Link>
           <nav className={s.footerLinks} aria-label="روابط">
             <Link href="/how-to-play">كيف تلعب</Link>
-            <Link href="/gameplay">اللعبة بالصور</Link>
+            <Link href="/gameplay">الحلة بالصور</Link>
+            <Link href="/classic">الكلاسيك والأوفلاين</Link>
             <Link href="/community">إرشادات المجتمع</Link>
             <Link href="/privacy">سياسة الخصوصية</Link>
             <Link href="/delete-data">حذف البيانات</Link>
