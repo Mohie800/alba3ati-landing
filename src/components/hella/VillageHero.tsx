@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { GOOGLE_PLAY_URL, StoreRow } from "@/components/home/Site";
+import DownloadLink from "@/components/home/DownloadLink";
+import { StoreRow } from "@/components/home/Site";
 import { VICTIM, createVillage, type DemoState, type Suspect, type Village } from "./engine";
 import h from "./hella.module.css";
 
@@ -202,9 +203,7 @@ export default function VillageHero() {
                   : "طلّعتوا بريء، والبعاتي لسه ماشي في الحلة. تابع الأثر لآخرو."}
               </p>
               <div className={h.sceneActions}>
-                <a className={h.mainBtn} href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer">
-                  العبها مع أصحابك
-                </a>
+                <DownloadLink className={h.mainBtn}>العبها مع أصحابك</DownloadLink>
                 <button type="button" className={h.ghostBtn} onClick={play}>
                   العب تاني
                 </button>

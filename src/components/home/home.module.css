@@ -143,12 +143,23 @@
   font-weight: 700;
 }
 
-.iosNote {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--milk-3);
-  font-size: 0.95rem;
+@media (max-width: 480px) {
+  .storeRow {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .playBtn {
+    flex: 1 1 0;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .playBtnBig {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
 }
 
 /* ---------- Tonight ---------- */

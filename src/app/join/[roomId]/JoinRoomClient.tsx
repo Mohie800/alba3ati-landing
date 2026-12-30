@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { GOOGLE_PLAY_URL } from "@/components/home/Site";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/components/home/storeLinks";
 import home from "@/components/home/home.module.css";
 import d from "@/components/docs/docs.module.css";
 
@@ -69,16 +69,13 @@ export default function JoinRoomClient({ roomId }: { roomId: string }) {
           </p>
 
           <div className={d.joinNew}>
-            {isIOS ? (
-              <p>نسخة iPhone قريباً. حالياً اللعبة على Android بس.</p>
-            ) : (
-              <>
-                <p>
-                  ما عندك اللعبة؟ <a href={GOOGLE_PLAY_URL}>نزّلها مجاناً من Google Play</a>
-                </p>
-                <p>وبعدها افتحها، اختار «انضم بكود»، واكتب الكود الفوق.</p>
-              </>
-            )}
+            <p>
+              ما عندك اللعبة؟{" "}
+              <a href={isIOS ? APP_STORE_URL : GOOGLE_PLAY_URL}>
+                نزّلها مجاناً من {isIOS ? "App Store" : "Google Play"}
+              </a>
+            </p>
+            <p>وبعدها افتحها، اختار «انضم بكود»، واكتب الكود الفوق.</p>
           </div>
         </div>
       </section>

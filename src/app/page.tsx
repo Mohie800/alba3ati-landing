@@ -5,7 +5,8 @@ import Nugara from "@/components/hella/Nugara";
 import TwoSides from "@/components/hella/TwoSides";
 import VillageHero from "@/components/hella/VillageHero";
 import VillageMap from "@/components/hella/VillageMap";
-import { GOOGLE_PLAY_URL, SiteFooter, SiteHeader, StoreRow } from "@/components/home/Site";
+import { SiteFooter, SiteHeader, StoreRow } from "@/components/home/Site";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/components/home/storeLinks";
 import s from "@/components/home/home.module.css";
 import h from "@/components/hella/hella.module.css";
 
@@ -60,11 +61,11 @@ const homeJsonLd = {
       url: `${SITE_URL}/`,
       description:
         "لعبة أدوار سرية سودانية: لِف في الحلة بالليل، خلّص شغلك، واكشف البعاتي بالصوت المباشر. من 5 إلى 12 لاعب.",
-      operatingSystem: "Android",
+      operatingSystem: "Android, iOS",
       applicationCategory: "GameApplication",
       applicationSubCategory: "Social Deduction Game",
       genre: ["Social Deduction", "Party Game", "Mafia"],
-      gamePlatform: ["Android"],
+      gamePlatform: ["Android", "iOS"],
       playMode: "MultiPlayer",
       numberOfPlayers: {
         "@type": "QuantitativeValue",
@@ -84,8 +85,8 @@ const homeJsonLd = {
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
       },
-      downloadUrl: GOOGLE_PLAY_URL,
-      installUrl: GOOGLE_PLAY_URL,
+      downloadUrl: [GOOGLE_PLAY_URL, APP_STORE_URL],
+      installUrl: [GOOGLE_PLAY_URL, APP_STORE_URL],
     },
   ],
 };
